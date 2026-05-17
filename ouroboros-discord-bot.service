@@ -1,0 +1,21 @@
+# System Service Configuration (Systemd)
+
+[Unit]
+Description=Ouroboros Discord Bot
+After=network.target
+
+[Service]
+Type=simple
+User=discord
+WorkingDirectory=/opt/ouroboros-discord-bot
+Environment="PATH=/home/discord/.nvm/versions/node/v18.0.0/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
+Environment="NODE_ENV=production"
+EnvironmentFile=/opt/ouroboros-discord-bot/.env
+ExecStart=/home/discord/.nvm/versions/node/v18.0.0/bin/node /opt/ouroboros-discord-bot/dist/index.js
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/ouroboros-discord-bot.log
+StandardError=append:/var/log/ouroboros-discord-bot-error.log
+
+[Install]
+WantedBy=multi-user.target
